@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slasher Legends</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1a0000;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      color: red;
+      font-size: 40px;
+      margin-top: 30px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+
+    .watch-btn {
+      background-color: red;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .watch-btn:hover {
+      background-color: darkred;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .card {
+      background-color: #330000;
+      border: 2px solid #660000;
+      border-radius: 10px;
+      width: 260px;
+      margin: 15px;
+      padding: 15px;
+      box-shadow: 0 0 15px red;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      color: red;
+      margin: 10px 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: black;
+      color: white;
+      border: 1px solid red;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: red;
+    }
+
+    .trailer-btn {
+      background-color: darkred;
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .trailer-btn:hover {
+      background-color: red;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Slasher Legends</h1>
+  <p>Meet the icons of fear that shaped horror history</p>
+
+  <div class="container">
+
+    <!-- Michael Myers -->
+    <div class="card">
+      <img src="https://assets.mycast.io/posters/tim-riggins-fan-casting-poster-364457-medium.jpg?1690145787" alt="Michael Myers">
+      <h3>Michael Myers</h3>
+      <p id="myers-text">The silent killer from <i>Halloween</i>, known for his emotionless mask and unstoppable presence.</p>
+      <div class="buttons">
+        <button onclick="prevText('myers')">Previous</button>
+        <button onclick="nextText('myers')">Next</button>
+      </div>
+      <button class="trailer-btn" onclick="openTrailer('myers')">Watch Trailer</button>
+    </div>
+
+    <!-- Jason Voorhees -->
+    <div class="card">
+      <img src="https://www.emmanuelsblog.com.ng/wp-content/uploads/2024/07/images-2.jpeg" alt="Jason Voorhees">
+      <h3>Jason Voorhees</h3>
+      <p id="jason-text">The hockey-mask killer from <i>Friday the 13th</i>, haunting Camp Crystal Lake with his machete.</p>
+      <div class="buttons">
+        <button onclick="prevText('jason')">Previous</button>
+        <button onclick="nextText('jason')">Next</button>
+      </div>
+      <button class="trailer-btn" onclick="openTrailer('jason')">Watch Trailer</button>
+    </div>
+
+    <!-- Ghostface -->
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/0e/bb/ef/0ebbef48db07842978d626bfc7532dd5.jpg" alt="Ghostface">
+      <h3>Ghostface</h3>
+      <p id="ghostface-text">The masked killer from <i>Scream</i>, famous for taunting his victims with phone calls before striking.</p>
+      <div class="buttons">
+        <button onclick="prevText('ghostface')">Previous</button>
+        <button onclick="nextText('ghostface')">Next</button>
+      </div>
+      <button class="trailer-btn" onclick="openTrailer('ghostface')">Watch Trailer</button>
+    </div>
+
+    <!-- Freddy Krueger -->
+    <div class="card">
+      <img src="https://iv1.lisimg.com/image/7422099/740full-freddy-krueger.jpg" alt="Freddy Krueger">
+      <h3>Freddy Krueger</h3>
+      <p id="freddy-text">The nightmare stalker from <i>A Nightmare on Elm Street</i>, attacking victims in their dreams.</p>
+      <div class="buttons">
+        <button onclick="prevText('freddy')">Previous</button>
+        <button onclick="nextText('freddy')">Next</button>
+      </div>
+      <button class="trailer-btn" onclick="openTrailer('freddy')">Watch Trailer</button>
+    </div>
+
+    <!-- Leatherface -->
+    <div class="card">
+      <img src="https://www.screengeek.net/wp-content/uploads/2021/03/texas-chainsaw-massacre-leatherface-768x490.jpg" alt="Leatherface">
+      <h3>Leatherface</h3>
+      <p id="leather-text">The chainsaw-wielding maniac from <i>The Texas Chainsaw Massacre</i>, known for wearing his victims’ faces as masks.</p>
+      <div class="buttons">
+        <button onclick="prevText('leather')">Previous</button>
+        <button onclick="nextText('leather')">Next</button>
+      </div>
+      <button class="trailer-btn" onclick="openTrailer('leather')">Watch Trailer</button>
+    </div>
+
+  </div>
+
+  <p style="margin-top: 40px; font-size: 14px;">© 2025 Slasher Legends | Designed by Inductivo Johnmatthew</p>
+
+  <script>
+    // Info pages
+    const data = {
+      myers: [
+        "The silent killer from Halloween, known for his emotionless mask and unstoppable presence.",
+        "Michael Myers is extremely strong and durable, surviving gunshots, stabbings, and even fire.",
+        "He has no clear motive, which makes him even more terrifying — he kills without reason or mercy.",
+        "Known for moving silently, Myers always walks but somehow catches up to his victims.",
+      ],
+      jason: [
+        "The hockey-mask killer from Friday the 13th, haunting Camp Crystal Lake with his machete.",
+        "Jason possesses superhuman strength and near-immortality, surviving countless attacks.",
+        "He is fueled by vengeance over his mother’s death and punishes anyone who enters Camp Crystal Lake.",
+        "Jason can appear anywhere suddenly, often emerging from water or darkness to strike.",
+      ],
+      ghostface: [
+        "The masked killer from Scream, famous for taunting his victims with phone calls before striking.",
+        "Unlike other slashers, Ghostface is usually a normal person — different killers wear the mask in each movie.",
+        "He uses intelligence and planning, stalking victims with phone calls and psychological manipulation.",
+        "His main weapons are a hunting knife and his ability to blend in as a normal person until it’s too late.",
+      ],
+      freddy: [
+        "The nightmare stalker from A Nightmare on Elm Street, attacking victims in their dreams.",
+        "Freddy uses dreams as his hunting ground, turning fears into deadly weapons.",
+        "He was once a human serial killer, burned alive by parents seeking revenge.",
+        "With his clawed glove, Freddy is nearly invincible in the dream world, feeding on fear.",
+      ],
+      leather: [
+        "The chainsaw-wielding maniac from The Texas Chainsaw Massacre, known for wearing his victims’ faces as masks.",
+        "Leatherface is part of a cannibalistic family and uses human skin to make his horrifying disguises.",
+        "He wields a chainsaw, hammer, and other tools with brutal strength.",
+        "Despite his size, he moves fast and unpredictably, driven by fear and orders from his twisted family.",
+      ]
+    };
+
+    // Trailer links
+    const trailers = {
+      myers: "https://www.youtube.com/watch?v=ek1ePFp-nBI", // Halloween (1978)
+      jason: "https://www.youtube.com/watch?v=Tc5sx5x9Jd0", // Friday the 13th (1980)
+      ghostface: "https://www.youtube.com/watch?v=AWm_mkbdpCA", // Scream (1996)
+      freddy: "https://www.youtube.com/watch?v=dCVh4lBfW-c", // A Nightmare on Elm Street (1984)
+      leather: "https://www.youtube.com/watch?v=Vs3981DoINw" // Texas Chainsaw Massacre (1974)
+    };
+
+    const index = {
+      myers: 0,
+      jason: 0,
+      ghostface: 0,
+      freddy: 0,
+      leather: 0
+    };
+
+    // Change info
+    function nextText(name) {
+      index[name] = (index[name] + 1) % data[name].length;
+      document.getElementById(name + '-text').innerText = data[name][index[name]];
+    }
+
+    function prevText(name) {
+      index[name] = (index[name] - 1 + data[name].length) % data[name].length;
+      document.getElementById(name + '-text').innerText = data[name][index[name]];
+    }
+
+    // Open trailer
+    function openTrailer(name) {
+      window.open(trailers[name], "_blank");
+    }
+  </script>
+
+</body>
+</html>
